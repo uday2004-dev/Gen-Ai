@@ -1,8 +1,5 @@
 import mongoose from "mongoose";
 
-
-
-
 const technicalQuestionSchema = new mongoose.Schema({
     question: {
         type: String,
@@ -23,7 +20,7 @@ const technicalQuestionSchema = new mongoose.Schema({
 const behaviouralQuestionSchema = new mongoose.Schema({
     question: {
         type: String,
-        required: [true, "Technical question is required"]
+        required: [true, "Behavioural question is required"]
     },
     intention: {
         type: String,
@@ -38,20 +35,34 @@ const behaviouralQuestionSchema = new mongoose.Schema({
 })
 
 
+// const skillGapSchema = new mongoose.Schema({
+//     skills: {
+//         type: String,
+//         required: [true, "Skills are required"],
+//     },
+//     serverity: {
+//         type: String,
+//         enum: ["low", "medium", "high"],
+//         required: [true, "Serverity is required"]
+//     }
+// }, {
+//     _id: false
+// })
+
+
 const skillGapSchema = new mongoose.Schema({
-    skills: {
+    skill: {
         type: String,
-        required: [true, "Skills are required"],
+        required: [true, "Skill is required"],
     },
-    serverity: {
+    severity: {
         type: String,
         enum: ["low", "medium", "high"],
-        required: [true, "Serverity is required"]
+        required: [true, "Severity is required"]
     }
 }, {
     _id: false
 })
-
 
 const preprationPlanSchema = new mongoose.Schema({
     day: {
@@ -67,7 +78,7 @@ const preprationPlanSchema = new mongoose.Schema({
         required:[true,"Task is required"]
     }
 
-})
+},{_id:false})
 
 
 
@@ -81,7 +92,7 @@ const interviewReportSchema = new mongoose.Schema({
         type: String,
     },
     selfDescription: {
-        type: Number,
+        type: String,
         min: 0,
         max: 100,
     },
@@ -90,7 +101,7 @@ const interviewReportSchema = new mongoose.Schema({
         min:0,
         max:100
     },
-    technicalQuestionSchema:[technicalQuestionSchema],
+    technicalQuestions:[technicalQuestionSchema],
     behaviourQuestions:[behaviouralQuestionSchema],
     skillGap:[skillGapSchema],
     preparationPlan:[preprationPlanSchema],
