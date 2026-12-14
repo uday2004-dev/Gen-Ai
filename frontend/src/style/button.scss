@@ -1,4 +1,5 @@
 .button{
+
     border: none;
     outline: none;
     padding-inline: 1.5rem;
@@ -12,7 +13,8 @@
         background-color: #e1034d;
         color: white;
     }
-    &:active {
-        transform:scale(0.95)
+
+    &:active{
+        transform: scale(0.9);
     }
 }

@@ -1,128 +1,66 @@
-// import axios from "axios"
+import axios from "axios"
 
-
-// const api=axios.create({
-//     baseURL:"http://localhost:3000",
-//         // baseURL:"http://localhost:5173",
-
-//     withCredentials:true
-
-// })
-
-// export async function register(userName, email, password) {
-
-//     try {
-
-//         const res = await api.post("/api/auth/register", {
-//             userName, email, password
-//         },)
-
-
-//     } catch (error) {
-//         console.log(error)
-//     }
-
-
-// }
-
-
-// export async function login(email, password) {
-
-//     try {
-
-//         const res = await api.post("/api/auth/login", {
-//             email, password
-//         })
-
-//     } catch (error) {
-//         console.log(error)
-//     }
-
-
-// }
-
-
-
-
-// export async function logout() {
-
-//     try {
-
-//         const res = await api.get("/api/auth/logout")
-//         return res.data
-
-//     } catch (error) {
-//         console.log(error)
-//     }
-
-
-// }
-
-// export async function getme() {
-
-//     try {
-
-//         const res = await api.get("/api/auth/get-me")
-//         return res.data
-
-//     } catch (error) {
-//         console.log(error)
-//     }
-
-
-// }
-
-
-
-
-import axios from "axios";
 
 const api = axios.create({
     baseURL: "http://localhost:3000",
     withCredentials: true
-});
+})
 
-export async function register({ userName, email, password }) {
+export async function register({ username, email, password }) {
+
     try {
-        const res = await api.post("/api/auth/register", {
-            userName,
-            email,
-            password
-        });
+        const response = await api.post('/api/auth/register', {
+            username, email, password
+        })
 
-        return res.data;
-    } catch (error) {
-        throw error;
+        return response.data
+
+    } catch (err) {
+
+        console.log(err)
+
     }
+
 }
 
 export async function login({ email, password }) {
-    try {
-        const res = await api.post("/api/auth/login", {
-            email,
-            password
-        });
 
-        return res.data;
-    } catch (error) {
-        throw error;
+    try {
+
+        const response = await api.post("/api/auth/login", {
+            email, password
+        })
+
+        return response.data
+
+    } catch (err) {
+        console.log(err)
     }
+
 }
 
 export async function logout() {
     try {
-        const res = await api.get("/api/auth/logout");
-        return res.data;
-    } catch (error) {
-        throw error;
+
+        const response = await api.get("/api/auth/logout")
+
+        return response.data
+
+    } catch (err) {
+
     }
 }
 
-export async function getme() {
+export async function getMe() {
+
     try {
-        const res = await api.get("/api/auth/get-me");
-        return res.data;
-    } catch (error) {
-        throw error;
+
+        const response = await api.get("/api/auth/get-me")
+
+        return response.data
+
+    } catch (err) {
+        console.log(err)
     }
+
 }
